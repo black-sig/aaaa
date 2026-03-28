@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>apps plus - متجر التطبيقات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505; 
+            --card-bg: rgba(255, 255, 255, 0.02); 
+            --gold: #d4af37;
+            --gold-light: #f7d66a;
+            --text-white: #ffffff;
+            --text-gray: #b3b3b3;
+            --stars-pattern: url('https://w0.peakpx.com/wallpaper/559/313/HD-wallpaper-starry-night-deep-space-cosmos-dense-stars-galaxies.jpg'); 
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            background-image: var(--stars-pattern);
+            background-repeat: repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            color: var(--text-white);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            
+            /* منع تحديد النص والنسخ */
+            -webkit-user-select: none; /* سفاري */
+            -moz-user-select: none;    /* فايرفوكس */
+            -ms-user-select: none;     /* إنترنت إكسبلورر / إيدج */
+            user-select: none;         /* النسخة القياسية */
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .header h1 {
+            color: var(--gold);
+            margin: 0;
+            font-size: 3.5rem; 
+            letter-spacing: 2px;
+            font-weight: 800;
+            text-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .header p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            margin-top: 8px;
+            font-weight: 400;
+        }
+
+        .app-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .app-card {
+            background-color: var(--card-bg);
+            backdrop-filter: blur(12px); 
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2); 
+            border-radius: 20px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .app-card:nth-child(1) { animation-delay: 0.1s; }
+        .app-card:nth-child(2) { animation-delay: 0.2s; }
+        .app-card:nth-child(3) { animation-delay: 0.3s; }
+        .app-card:nth-child(4) { animation-delay: 0.4s; }
+        .app-card:nth-child(5) { animation-delay: 0.5s; }
+        .app-card:nth-child(6) { animation-delay: 0.6s; }
+        .app-card:nth-child(7) { animation-delay: 0.7s; }
+
+        .app-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 15px rgba(212, 175, 55, 0.15);
+            border-color: rgba(212, 175, 55, 0.6);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .app-info {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        /* منع سحب الصور (Drag) */
+        img {
+            -webkit-user-drag: none;
+        }
+
+        .app-icon {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0));
+            border-radius: 18px; 
+            object-fit: cover;
+            border: 1.5px solid rgba(212, 175, 55, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-gray);
+            font-size: 0.8rem;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .app-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .app-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-white);
+            margin: 0;
+        }
+
+        .app-version {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .install-btn {
+            background-color: transparent; 
+            color: var(--gold); 
+            border: 1.5px solid var(--gold); 
+            border-radius: 25px;
+            padding: 8px 20px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            text-decoration: none; 
+        }
+
+        .install-btn:hover {
+            background-color: var(--gold); 
+            color: #000;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); 
+        }
+
+        .install-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor; 
+            transition: transform 0.3s ease;
+        }
+
+        .install-btn:hover svg {
+            transform: translateY(2px); 
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .app-card {
+                padding: 14px 16px;
+            }
+            .app-icon {
+                width: 55px;
+                height: 55px;
+            }
+            .app-name {
+                font-size: 1.1rem;
+            }
+            .install-btn {
+                padding: 6px 16px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false" onselectstart="return false" ondragstart="return false">
+
+    <div class="container">
+        <div class="header">
+            <h1>apps plus</h1>
+            <p>تطبيقات بلس والمعدلة بأحدث الإصدارات</p>
+        </div>
+
+        <div class="app-list">
+            
+            <div class="app-card">
+                <div class="app-info">
+                    <img src="https://up6.cc/2026/03/177472599532422.jpeg" alt="صورة سينمانا الثانيه" class="app-icon">
+                    <div class="app-text">
+                        <h2 class="app-name">سينمانا</h2>
+                        <p class="app-version">نسخة معدلة</p>
+                    </div>
+                </div>
+                <a href="itms-services://?action=download-manifest&url=https%3A%2F%2Fgithub.com%2Fblack-sig%2FSoon%2Freleases%2Fdownload%2FV1%2Fmanifest_1774729748731_3.plist" onclick="redirectToTelegram()" class="install-btn">
+                    تثبيت
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                </a>
+            </div>
+
+            <div class="app-card">
+                <div class="app-info">
+                    <img src="https://up6.cc/2026/03/177472599530951.jpeg" alt="صورة سينمانا الأولى" class="app-icon">
+                    <div class="app-text">
+                        <h2 class="app-name">سينمانا</h2>
+                        <p class="app-version">الإصدار المستقر</p>
+                    </div>
+                </div>
+                <a href="itms-services://?action=download-manifest&url=https%3A%2F%2Fgithub.com%2Fblack-sig%2FSoon%2Freleases%2Fdownload%2FV1%2Fmanifest_1774729747956_1.plist" onclick="redirectToTelegram()" class="install-btn">
+                    تثبيت
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                </a>
+            </div>
+
+            <div class="app-card">
+                <div class="app-info">
+                    <img src="https://up6.cc/2026/03/177472616203032.jpeg" alt="صورة فودو" class="app-icon">
+                    <div class="app-text">
+                        <h2 class="app-name">فودو</h2>
+                        <p class="app-version">محتوى حصري</p>
+                    </div>
+                </div>
+                <a href="itms-services://?action=download-manifest&url=https%3A%2F%2Fgithub.com%2Fblack-sig%2FSoon%2Freleases%2Fdownload%2FV1%2Fmanifest_1774729747829_0.plist" onclick="redirectToTelegram()" class="install-btn">
+                    تثبيت
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                </a>
+            </div>
+
+            <div class="app-card">
+                <div class="app-info">
+                    <img src="https://up6.cc/2026/03/177248689547164.jpeg" alt="صورة Bawa" class="app-icon">
+                    <div class="app-text">
+                        <h2 class="app-name">Bawa</h2>
+                        <p class="app-version">نسخة بلس</p>
+                    </div>
+                </div>
+                <a href="itms-services://?action=download-manifest&url=https%3A%2F%2Fgithub.com%2Fblack-sig%2FSoon%2Freleases%2Fdownload%2FV1%2Fmanifest_1774729748740_4.plist" onclick="redirectToTelegram()" class="install-btn">
+                    تثبيت
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                </a>
+            </div>
+
+            <div class="app-card">
+                <div class="app-info">
+                    <img src="https://up6.cc/2026/03/177472599533333.jpeg" alt="صورة يوتيوب بلاس" class="app-icon">
+                    <div class="app-text">
+                        <h2 class="app-name">يوتيوب بلاس</h2>
+                        <p class="app-version">بدون إعلانات</p>
+                    </div>
+                </div>
+                <a href="itms-services://?action=download-manifest&url=https%3A%2F%2Fgithub.com%2Fblack-sig%2FSoon%2Freleases%2Fdownload%2FV1%2Fmanifest_1774729749359_6.plist" onclick="redirectToTelegram()" class="install-btn">
+                    تثبيت
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                </a>
+            </div>
+
+            <div class="app-card">
+                <div class="app-info">
+                    <img src="https://up6.cc/2026/03/177472616199621.jpeg" alt="صورة إنستقرام بلاس" class="app-icon">
+                    <div class="app-text">
+                        <h2 class="app-name">إنستقرام بلاس</h2>
+                        <p class="app-version">حفظ الصور والمقاطع</p>
+                    </div>
+                </div>
+                <a href="itms-services://?action=download-manifest&url=https%3A%2F%2Fgithub.com%2Fblack-sig%2FSoon%2Freleases%2Fdownload%2FV1%2Fmanifest_1774729748631_2.plist" onclick="redirectToTelegram()" class="install-btn">
+                    تثبيت
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                </a>
+            </div>
+
+            <div class="app-card">
+                <div class="app-info">
+                    <img src="https://up6.cc/2026/03/177472599534434.jpeg" alt="صورة تلي دارك" class="app-icon">
+                    <div class="app-text">
+                        <h2 class="app-name">تلي دارك</h2>
+                        <p class="app-version">النسخة المظلمة</p>
+                    </div>
+                </div>
+                <a href="itms-services://?action=download-manifest&url=https%3A%2F%2Fgithub.com%2Fblack-sig%2FSoon%2Freleases%2Fdownload%2FV1%2Fmanifest_1774729748929_5.plist" onclick="redirectToTelegram()" class="install-btn">
+                    تثبيت
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const myTelegramChannel = "https://t.me/hl00ss"; 
+
+        // دالة التحويل
+        function redirectToTelegram() {
+            setTimeout(function() {
+                window.location.href = myTelegramChannel;
+            }, 500);
+        }
+    </script>
+
+</body>
+</html>
